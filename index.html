@@ -1,640 +1,186 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kader Aynası | Kişiye Özel Tarot & Fal</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg-dark: #090512;
-      --bg-card: rgba(24, 15, 43, 0.85);
-      --gold: #d4af37;
-      --gold-light: #f6df8c;
-      --purple: #6b3fa0;
-      --text: #f3effa;
-      --muted: #b5a8cc;
-      --border: rgba(212, 175, 55, 0.3);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background: radial-gradient(circle at top, #1f123d 0%, #090512 65%);
-      color: var(--text);
-      min-height: 100vh;
-      line-height: 1.6;
-      padding-bottom: 40px;
-    }
-
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 16px 20px;
-      max-width: 900px;
-      margin: 0 auto;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
-    }
-
-    .logo {
-      font-family: 'Cinzel', serif;
-      font-size: 1.35rem;
-      font-weight: 700;
-      background: linear-gradient(90deg, var(--gold), var(--gold-light));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      letter-spacing: 1px;
-    }
-
-    .status-btn {
-      background: linear-gradient(135deg, #c59d28, #f2d574);
-      color: #160c26;
-      border: none;
-      padding: 8px 14px;
-      border-radius: 99px;
-      font-weight: 700;
-      font-size: 0.8rem;
-      cursor: pointer;
-      box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
-      transition: transform 0.2s;
-    }
-
-    .status-btn.pro-active {
-      background: linear-gradient(135deg, #1b8a5a, #42d392);
-      color: #062115;
-    }
-
-    .status-btn:hover { transform: scale(1.03); }
-
-    main {
-      max-width: 820px;
-      margin: 0 auto;
-      padding: 20px 16px;
-    }
-
-    .hero {
-      text-align: center;
-      margin-bottom: 24px;
-    }
-
-    .hero h1 {
-      font-family: 'Cinzel', serif;
-      font-size: 1.9rem;
-      margin-bottom: 8px;
-      color: var(--gold-light);
-    }
-
-    .hero p {
-      color: var(--muted);
-      font-size: 0.95rem;
-      max-width: 560px;
-      margin: 0 auto;
-    }
-
-    .tabs {
-      display: flex;
-      gap: 10px;
-      background: rgba(255,255,255,0.04);
-      padding: 6px;
-      border-radius: 14px;
-      border: 1px solid rgba(255,255,255,0.08);
-      margin-bottom: 22px;
-    }
-
-    .tab-btn {
-      flex: 1;
-      padding: 12px;
-      border: none;
-      border-radius: 10px;
-      background: transparent;
-      color: var(--muted);
-      font-weight: 600;
-      font-size: 0.92rem;
-      cursor: pointer;
-      transition: all 0.25s;
-    }
-
-    .tab-btn.active {
-      background: linear-gradient(135deg, #3c1f6e, #241247);
-      color: var(--gold-light);
-      border: 1px solid var(--border);
-    }
-
-    .panel {
-      display: none;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 22px;
-      box-shadow: 0 12px 35px rgba(0,0,0,0.45);
-      backdrop-filter: blur(10px);
-    }
-
-    .panel.active { display: block; }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-      margin-bottom: 18px;
-    }
-
-    label {
-      display: block;
-      font-size: 0.85rem;
-      color: var(--gold-light);
-      margin-bottom: 6px;
-      font-weight: 600;
-    }
-
-    input, select, textarea {
-      width: 100%;
-      background: rgba(11, 6, 22, 0.9);
-      border: 1px solid rgba(212, 175, 55, 0.28);
-      color: var(--text);
-      padding: 11px 13px;
-      border-radius: 10px;
-      font-size: 0.95rem;
-      font-family: inherit;
-      outline: none;
-    }
-
-    input:focus, select:focus, textarea:focus {
-      border-color: var(--gold);
-      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.15);
-    }
-
-    .section-title {
-      font-family: 'Cinzel', serif;
-      color: var(--gold-light);
-      font-size: 1.1rem;
-      margin: 18px 0 10px;
-      text-align: center;
-    }
-
-    .hint {
-      text-align: center;
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-bottom: 14px;
-    }
-
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      max-width: 520px;
-      margin: 0 auto 20px;
-    }
-
-    .tarot-card {
-      aspect-ratio: 2/3;
-      perspective: 900px;
-      cursor: pointer;
-    }
-
-    .card-inner {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-      transform-style: preserve-3d;
-    }
-
-    .tarot-card.flipped .card-inner {
-      transform: rotateY(180deg);
-    }
-
-    .card-face {
-      position: absolute;
-      inset: 0;
-      backface-visibility: hidden;
-      border-radius: 12px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 10px;
-      text-align: center;
-      border: 1.5px solid var(--gold);
-    }
-
-    .card-back {
-      background: linear-gradient(145deg, #2a1452, #130826);
-      box-shadow: inset 0 0 18px rgba(212, 175, 55, 0.18);
-    }
-
-    .card-back span {
-      font-size: 1.8rem;
-      color: var(--gold);
-    }
-
-    .card-back small {
-      font-size: 0.68rem;
-      color: var(--muted);
-      margin-top: 6px;
-      letter-spacing: 1px;
-    }
-
-    .card-front {
-      background: linear-gradient(160deg, #1b0f36, #0d071a);
-      transform: rotateY(180deg);
-      box-shadow: 0 0 18px rgba(212, 175, 55, 0.28);
-    }
-
-    .card-symbol {
-      font-size: 2rem;
-      margin-bottom: 6px;
-    }
-
-    .card-name {
-      font-family: 'Cinzel', serif;
-      font-size: 0.85rem;
-      color: var(--gold-light);
-      font-weight: 700;
-    }
-
-    .card-pos {
-      font-size: 0.68rem;
-      color: #c8b8e6;
-      margin-top: 4px;
-      background: rgba(212, 175, 55, 0.15);
-      padding: 2px 7px;
-      border-radius: 99px;
-    }
-
-    .primary-btn {
-      width: 100%;
-      padding: 13px;
-      border: none;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #c59d28, #f4d878);
-      color: #160c26;
-      font-weight: 700;
-      font-size: 1rem;
-      cursor: pointer;
-      margin-top: 8px;
-      transition: transform 0.2s, opacity 0.2s;
-    }
-
-    .primary-btn:hover { transform: translateY(-1px); }
-
-    .secondary-btn {
-      width: 100%;
-      padding: 11px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: rgba(255,255,255,0.04);
-      color: var(--gold-light);
-      font-weight: 600;
-      cursor: pointer;
-      margin-top: 10px;
-    }
-
-    .result-box {
-      margin-top: 22px;
-      padding: 18px;
-      border-radius: 14px;
-      background: rgba(12, 7, 24, 0.85);
-      border: 1px solid var(--border);
-      display: none;
-    }
-
-    .result-box h3 {
-      font-family: 'Cinzel', serif;
-      color: var(--gold-light);
-      margin-bottom: 10px;
-      font-size: 1.15rem;
-    }
-
-    .result-box h4 {
-      color: var(--gold);
-      margin: 14px 0 6px;
-      font-size: 0.96rem;
-    }
-
-    .result-box p {
-      font-size: 0.94rem;
-      color: #e9e1f5;
-      margin-bottom: 8px;
-    }
-
-    .upsell-box {
-      margin-top: 16px;
-      padding: 16px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, rgba(212, 175, 55, 0.14), rgba(107, 63, 160, 0.22));
-      border: 1px dashed var(--gold);
-      text-align: center;
-    }
-
-    .upsell-box p {
-      font-size: 0.9rem;
-      color: #f4e6b8;
-      margin-bottom: 12px;
-    }
-
-    .locked-view {
-      text-align: center;
-      padding: 32px 16px;
-    }
-
-    .locked-view .lock-icon {
-      font-size: 2.8rem;
-      margin-bottom: 10px;
-    }
-
-    .locked-view h3 {
-      font-family: 'Cinzel', serif;
-      color: var(--gold-light);
-      margin-bottom: 8px;
-    }
-
-    .locked-view p {
-      color: var(--muted);
-      font-size: 0.92rem;
-      max-width: 460px;
-      margin: 0 auto 18px;
-    }
-
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(5, 2, 10, 0.85);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 999;
-      backdrop-filter: blur(5px);
-    }
-
-    .modal-overlay.open { display: flex; }
-
-    .modal {
-      width: 100%;
-      max-width: 420px;
-      background: #170e2b;
-      border: 1px solid var(--gold);
-      border-radius: 18px;
-      padding: 24px;
-      position: relative;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.65);
-    }
-
-    .close-modal {
-      position: absolute;
-      top: 12px;
-      right: 14px;
-      background: none;
-      border: none;
-      color: var(--muted);
-      font-size: 1.5rem;
-      cursor: pointer;
-    }
-
-    .modal h2 {
-      font-family: 'Cinzel', serif;
-      color: var(--gold-light);
-      margin-bottom: 8px;
-      font-size: 1.35rem;
-      text-align: center;
-    }
-
-    .modal ul {
-      list-style: none;
-      margin: 12px 0 18px;
-      font-size: 0.9rem;
-      color: #e6ddf7;
-    }
-
-    .modal ul li {
-      padding: 5px 0;
-      border-bottom: 1px solid rgba(255,255,255,0.06);
-    }
-
-    .telegram-btn {
-      display: block;
-      text-align: center;
-      text-decoration: none;
-      width: 100%;
-      padding: 12px;
-      border-radius: 10px;
-      background: #229ED9;
-      color: #fff;
-      font-weight: 700;
-      margin-bottom: 16px;
-      font-size: 0.95rem;
-    }
-
-    .msg-error {
-      color: #ff7b89;
-      font-size: 0.85rem;
-      margin-top: 8px;
-      text-align: center;
-      min-height: 18px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Kader Aynası | Tarot & Fal</title>
+<style>
+:root{--bg:#090512;--card:#180f2b;--gold:#d4af37;--gold2:#f6df8c;--txt:#f3effa;--mut:#b5a8cc;--bd:rgba(212,175,55,.35)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,sans-serif;background:radial-gradient(circle at top,#1f123d,#090512 65%);color:var(--txt);min-height:100vh;padding-bottom:40px}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;max-width:820px;margin:0 auto;border-bottom:1px solid rgba(255,255,255,.08)}
+.logo{font-weight:800;font-size:1.15rem;color:var(--gold2);letter-spacing:1px}
+.sbtn{background:linear-gradient(135deg,#c59d28,#f2d574);color:#160c26;border:0;padding:8px 14px;border-radius:99px;font-weight:700;font-size:.82rem;cursor:pointer}
+.sbtn.pro{background:linear-gradient(135deg,#1b8a5a,#42d392);color:#062115}
+main{max-width:760px;margin:0 auto;padding:16px}
+.hero{text-align:center;margin-bottom:18px}
+.hero h1{color:var(--gold2);font-size:1.5rem;margin-bottom:6px}
+.hero p{color:var(--mut);font-size:.9rem}
+.tabs{display:flex;gap:8px;background:rgba(255,255,255,.05);padding:5px;border-radius:12px;margin-bottom:16px}
+.tab{flex:1;padding:11px;border:0;border-radius:9px;background:transparent;color:var(--mut);font-weight:700;cursor:pointer}
+.tab.active{background:#2d1655;color:var(--gold2);border:1px solid var(--bd)}
+.panel{display:none;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:18px}
+.panel.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:14px}
+label{display:block;font-size:.82rem;color:var(--gold2);margin-bottom:5px;font-weight:600}
+input,select,textarea{width:100%;background:#0b0616;border:1px solid var(--bd);color:var(--txt);padding:10px;border-radius:9px;font-size:.92rem}
+.hint{text-align:center;font-size:.85rem;color:var(--mut);margin:12px 0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:460px;margin:0 auto 16px}
+.card{aspect-ratio:2/3;background:linear-gradient(145deg,#2a1452,#130826);border:1.5px solid var(--gold);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6px;cursor:pointer;transition:.25s}
+.card.open{background:linear-gradient(160deg,#1b0f36,#0d071a);box-shadow:0 0 14px rgba(212,175,55,.4)}
+.sym{font-size:1.8rem}.nm{font-size:.8rem;color:var(--gold2);font-weight:700;margin-top:4px}.pos{font-size:.66rem;color:#c8b8e6;margin-top:4px}
+.btn{width:100%;padding:12px;border:0;border-radius:10px;background:linear-gradient(135deg,#c59d28,#f4d878);color:#160c26;font-weight:700;font-size:.95rem;cursor:pointer;margin-top:8px}
+.btn2{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;background:transparent;color:var(--gold2);font-weight:600;cursor:pointer;margin-top:8px}
+.res{display:none;margin-top:16px;padding:15px;border-radius:12px;background:#0c0718;border:1px solid var(--bd)}
+.res h3{color:var(--gold2);margin-bottom:8px;font-size:1.05rem}
+.res h4{color:var(--gold);margin:10px 0 4px;font-size:.92rem}
+.res p{font-size:.9rem;line-height:1.5;margin-bottom:6px}
+.upsell{margin-top:12px;padding:12px;border:1px dashed var(--gold);border-radius:10px;text-align:center}
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);align-items:center;justify-content:center;padding:16px;z-index:99}
+.modal-bg.open{display:flex}
+.modal{width:100%;max-width:390px;background:#170e2b;border:1px solid var(--gold);border-radius:16px;padding:20px;position:relative}
+.x{position:absolute;top:10px;right:14px;background:none;border:0;color:#fff;font-size:1.5rem;cursor:pointer}
+.tg{display:block;text-align:center;text-decoration:none;background:#229ED9;color:#fff;padding:11px;border-radius:9px;font-weight:700;margin:12px 0;font-size:.9rem}
+.err{color:#ff7b89;font-size:.82rem;text-align:center;margin-top:6px}
+</style>
 </head>
 <body>
-
-  <header>
-    <div class="logo">✦ KADER AYNASI</div>
-    <button id="headerProBtn" class="status-btn" onclick="openProModal()">👑 PRO'ya Geç</button>
-  </header>
-
-  <main>
-    <section class="hero">
-      <h1>Kartların Fısıltısını Duy</h1>
-      <p>Ücretsiz günlük açılımınla enerjini keşfet ya da PRO sürümle hayatına dair sorularla birebir gelecek analizini aç.</p>
-    </section>
-
-    <div class="tabs">
-      <button class="tab-btn active" id="tabFreeBtn" onclick="switchTab('free')">🔮 Ücretsiz Açılım</button>
-      <button class="tab-btn" id="tabProBtn" onclick="switchTab('pro')">👑 Kişiye Özel PRO</button>
-    </div>
-
-    <!-- ÜCRETSİZ PANEL -->
-    <section class="panel active" id="freePanel">
-      <div class="form-grid">
-        <div>
-          <label for="freeName">Adın</label>
-          <input type="text" id="freeName" placeholder="Örn: Elif" />
-        </div>
-        <div>
-          <label for="freeZodiac">Burcun</label>
-          <select id="freeZodiac">
-            <option value="Koç">Koç</option>
-            <option value="Boğa">Boğa</option>
-            <option value="İkizler">İkizler</option>
-            <option value="Yengeç">Yengeç</option>
-            <option value="Aslan">Aslan</option>
-            <option value="Başak">Başak</option>
-            <option value="Terazi">Terazi</option>
-            <option value="Akrep">Akrep</option>
-            <option value="Yay">Yay</option>
-            <option value="Oğlak">Oğlak</option>
-            <option value="Kova">Kova</option>
-            <option value="Balık">Balık</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="section-title">Sezgilerine Güvenip 3 Kart Seç</div>
-      <div class="hint" id="freeCardHint">Seçilen kart: 0 / 3 (Geçmiş • Şimdi • Gelecek)</div>
-
-      <div class="cards-grid" id="freeCardsGrid"></div>
-
-      <button class="primary-btn" onclick="generateFreeReading()">Ücretsiz Yorumumu Gör</button>
-      <button class="secondary-btn" onclick="resetCards('free')">Kartları Yeniden Karıştır</button>
-
-      <div class="result-box" id="freeResultBox"></div>
-    </section>
-
-    <!-- PRO PANEL -->
-    <section class="panel" id="proPanel">
-      <div class="locked-view" id="proLockedView">
-        <div class="lock-icon">🔒</div>
-        <h3>Kişiye Özel Birebir Derin Analiz</h3>
-        <p>Bu alanda ilişki durumun, aklındaki spesifik soru, ruh halin ve hayatındaki en büyük odak noktası seçtiğin Tarot kartlarıyla harmanlanarak tamamen sana özel bir gelecek yol haritası çıkarılır.</p>
-        <button class="primary-btn" style="max-width: 300px;" onclick="openProModal()">PRO Kilidini Aç</button>
-      </div>
-
-      <div id="proUnlockedView" style="display:none;">
-        <div class="form-grid">
-          <div>
-            <label for="proName">Adın</label>
-            <input type="text" id="proName" placeholder="Adını yaz..." />
-          </div>
-          <div>
-            <label for="proZodiac">Burcun</label>
-            <select id="proZodiac">
-              <option value="Koç">Koç</option>
-              <option value="Boğa">Boğa</option>
-              <option value="İkizler">İkizler</option>
-              <option value="Yengeç">Yengeç</option>
-              <option value="Aslan">Aslan</option>
-              <option value="Başak">Başak</option>
-              <option value="Terazi">Terazi</option>
-              <option value="Akrep">Akrep</option>
-              <option value="Yay">Yay</option>
-              <option value="Oğlak">Oğlak</option>
-              <option value="Kova">Kova</option>
-              <option value="Balık">Balık</option>
-            </select>
-          </div>
-          <div>
-            <label for="proRelation">İlişki Durumun</label>
-            <select id="proRelation">
-              <option value="Bekarım">Bekarım</option>
-              <option value="Aklımda biri var / Flört aşamasındayım">Aklımda biri var / Flört</option>
-              <option value="İlişkim var">İlişkim var</option>
-              <option value="Karmaşık / Yeni ayrıldım">Karmaşık / Yeni ayrıldım</option>
-            </select>
-          </div>
-          <div>
-            <label for="proFocus">Şu An En Büyük Odağın</label>
-            <select id="proFocus">
-              <option value="Aşk ve İlişkiler">Aşk ve İlişkiler</option>
-              <option value="Kariyer ve Para">Kariyer ve Para</option>
-              <option value="Eğitim ve Sınavlar">Eğitim ve Sınavlar</option>
-              <option value="İçsel Huzur ve Yeni Başlangıç">İçsel Huzur ve Yeni Başlangıç</option>
-            </select>
-          </div>
-          <div>
-            <label for="proMood">Şu Anki Ruh Halin</label>
-            <select id="proMood">
-              <option value="Umutlu ama biraz sabırsız">Umutlu ama biraz sabırsız</option>
-              <option value="Kafası karışık ve kararsız">Kafası karışık ve kararsız</option>
-              <option value="Yorgun ve bekleyişte">Yorgun ve bekleyişte</option>
-              <option value="Kararlı ve güçlü">Kararlı ve güçlü</option>
-            </select>
-          </div>
-        </div>
-
-        <div style="margin-bottom: 16px;">
-          <label for="proQuestion">Aklındaki Spesifik Soru veya Niyetin</label>
-          <textarea id="proQuestion" rows="3" placeholder="Örn: Aklımdaki kişi bana geri dönecek mi? Ya da bu yıl kariyerimde beni ne bekliyor?"></textarea>
-        </div>
-
-        <div class="section-title">Niyetine Odaklanıp 3 Kart Seç</div>
-        <div class="hint" id="proCardHint">Seçilen kart: 0 / 3 (Ruhsal Kök • Mevcut Engel • Gelecek Sonuç)</div>
-
-        <div class="cards-grid" id="proCardsGrid"></div>
-
-        <button class="primary-btn" onclick="generateProReading()">Kişiye Özel Derin Analizimi Oluştur</button>
-        <button class="secondary-btn" onclick="resetCards('pro')">Yeni PRO Açılım Yap</button>
-
-        <div class="result-box" id="proResultBox"></div>
-      </div>
-    </section>
-  </main>
-
-  <!-- PRO AKTİVASYON MODAL -->
-  <div class="modal-overlay" id="proModal">
-    <div class="modal">
-      <button class="close-modal" onclick="closeProModal()">&times;</button>
-      <h2>👑 PRO Sürüm Aktivasyonu</h2>
-      <ul>
-        <li>✓ Birebir kişiye özel 5 soruluk derin analiz</li>
-        <li>✓ Aklındaki soruya doğrudan Tarot cevabı</li>
-        <li>✓ Önümüzdeki 30-90 gün için özel zaman çizelgesi</li>
-        <li>✓ Aşk, kariyer ve enerji dengesi tavsiyeleri</li>
-      </ul>
-      <a class="telegram-btn" href="https://t.me/cekakocluk" target="_blank" rel="noopener noreferrer">
-        ✈️ PRO Kod Almak İçin Telegram'dan Yaz (@cekakocluk)
-      </a>
-      <label for="proCodeInput">Aktivasyon Kodun Varsa Gir</label>
-      <input type="text" id="proCodeInput" placeholder="Örn: AURA-7492" />
-      <button class="primary-btn" onclick="verifyProCode()">Kilidi Aç</button>
-      <div class="msg-error" id="proCodeError"></div>
-    </div>
+<header>
+  <div class="logo">✦ KADER AYNASI</div>
+  <button id="hPro" class="sbtn" onclick="openM()">👑 PRO'ya Geç</button>
+</header>
+<main>
+  <div class="hero">
+    <h1>Kartların Fısıltısını Duy</h1>
+    <p>Ücretsiz açılımla enerjini gör, PRO ile kişiye özel gelecek analizini aç.</p>
   </div>
-
-  <script>
-    const VALID_PRO_CODES = [
-      "AURA-7492", "KADER-3815", "YILDIZ-9024", "AYNA-5631",
-      "RUH-1948", "GIZEM-8273", "TAROT-4169", "ENERJI-6502",
-      "SIFRE-2837", "DENEME-2027"
-    ];
-
-    const TAROT_DECK = [
-      { name: "Büyücü", symbol: "🪄", free: "İçinde uyuyan bir potansiyel harekete geçmek üzere.", pro: "Şu an elindeki kaynaklar düşündüğünden çok daha güçlü. Yeni bir kapıyı açmak için dışarıdan bir işaret beklemene gerek yok; ilk hamle enerjisi tamamen sende." },
-      { name: "Kader Çarkı", symbol: "☸️", free: "Kontrolün dışındaki bir gelişme lehine dönmeye başlıyor.", pro: "Beklediğin kırılma noktası sandığından daha yakın. Özellikle önümüzdeki haftalarda ani bir haber, mesaj ya da fırsat dengeleri tamamen senin tarafına çevirebilir." },
-      { name: "Aşıklar", symbol: "💞", free: "Kalbinle mantığın arasında önemli bir seçim kapıda.", pro: "İkili ilişkilerde ve duygusal kararlarda dürüstlük belirleyici olacak. Ne istediğini netleştirdiğinde karşındaki enerjinin de sana uyum sağladığını göreceksin." },
-      { name: "Güneş", symbol: "☀️", free: "Üzerindeki belirsizlik bulutları dağılıyor, aydınlanma yakın.", pro: "Belirsiz kaldığın konuda net bir açıklık ve büyük bir rahatlama geliyor. Gizli kalan şeyler ortaya çıkacak ve sonuç senin yüzünü güldürecek." },
-      { name: "Ay", symbol: "🌙", free: "Sezgilerin şu ara çok kuvvetli ama her gördüğüne hemen inanma.", pro: "İçinde cevaplanmamış sorular ve biraz kafa karışıklığı olabilir. Fevri karar vermek yerine olayların arkasındaki gerçek niyeti gözlemlemek seni koruyacak." },
-      { name: "Yıldız", symbol: "⭐", free: "Umut ettiğin o iyileşme ve yenilenme süreci başladı.", pro: "Yorulduğun ve 'olmayacak' diye düşündüğün bir konuda taze bir umut doğuyor. Sabırla beklediğin şey zamanla olgunlaşıp hayatına huzurlu bir şekilde girecek." },
-      { name: "Ermiş", symbol: "🏮", free: "Kendi içine dönüp sessizce düşünmen gereken bir dönem.", pro: "Kalabalığın sesinden biraz uzaklaşmak sana aradığın cevabı verecek. Kendi sınırlarını korumak ve acele etmemek bu süreçteki en büyük gücün olacak." },
-      { name: "Güç", symbol: "🦁", free: "Zor görünen bir durumu yumuşak ama kararlı bir tavırla aşacaksın.", pro: "Öfke veya sabırsızlık yerine soğukkanlı kaldığında üstünlük senin elinde kalacak. Şu an verdiğin sınav seni daha olgun ve sarsılmaz bir noktaya taşıyor." },
-      { name: "Savaş Arabası", symbol: "⚔️", free: "Hızlı bir ilerleme ve net bir hedefe kilitlenme zamanı.", pro: "Durgunluk bitiyor. Özellikle ertelediğin bir planı devreye soktuğunda çok hızlı sonuç alacaksın; tereddüt etmeden yönünü belirle." }
-    ];
-
-    let state = {
-      isPro: localStorage.getItem("kader_pro_active") === "true",
-      freeDeck: [],
-      proDeck: [],
-      freeSelected: [],
-      proSelected: []
-    };
-
-    function shuffle(arr) {
-      return [...arr].sort(() => Math.random() - 0.5);
-    }
-
-    function updateProUI() {
-      const btn = document.getElementById("headerProBtn");
-      const locked = document.getElementById("proLockedView");
-      const unlocked = document.getElementById("proUnlockedView");
-      if (state.isPro) {
-        btn.textContent = "✓ PRO AKTİF";
-        btn.classList.add("pro-active");
-        locked.style.display = "none";
-        unlocked.s
+  <div class="tabs">
+    <button class="tab active" id="tFree" onclick="tab('free')">🔮 Ücretsiz</button>
+    <button class="tab" id="tPro" onclick="tab('pro')">👑 PRO Analiz</button>
+  </div>
+  <section class="panel active" id="pFree">
+    <div class="grid">
+      <div><label>Adın</label><input id="fName" placeholder="Örn: Elif"></div>
+      <div><label>Burcun</label><select id="fZod"><option>Koç</option><option>Boğa</option><option>İkizler</option><option>Yengeç</option><option>Aslan</option><option>Başak</option><option>Terazi</option><option>Akrep</option><option>Yay</option><option>Oğlak</option><option>Kova</option><option>Balık</option></select></div>
+    </div>
+    <div class="hint" id="fHint">3 kart seç (0 / 3)</div>
+    <div class="cards" id="fGrid"></div>
+    <button class="btn" onclick="runFree()">Ücretsiz Yorumumu Gör</button>
+    <button class="btn2" onclick="init('free')">Kartları Karıştır</button>
+    <div class="res" id="fRes"></div>
+  </section>
+  <section class="panel" id="pPro">
+    <div id="proLock" style="text-align:center;padding:20px 8px">
+      <div style="font-size:2.4rem">🔒</div>
+      <h3 style="color:var(--gold2);margin:8px 0">Kişiye Özel Derin Analiz</h3>
+      <p style="color:var(--mut);font-size:.9rem;margin-bottom:14px">Hayatına dair sorularla tamamen sana özel gelecek yorumu.</p>
+      <button class="btn" style="max-width:260px" onclick="openM()">PRO Kilidini Aç</button>
+    </div>
+    <div id="proOk" style="display:none">
+      <div class="grid">
+        <div><label>Adın</label><input id="pName" placeholder="Adın"></div>
+        <div><label>Burcun</label><select id="pZod"><option>Koç</option><option>Boğa</option><option>İkizler</option><option>Yengeç</option><option>Aslan</option><option>Başak</option><option>Terazi</option><option>Akrep</option><option>Yay</option><option>Oğlak</option><option>Kova</option><option>Balık</option></select></div>
+        <div><label>İlişki Durumu</label><select id="pRel"><option>Bekarım</option><option>Aklımda biri var / Flört</option><option>İlişkim var</option><option>Karmaşık / Yeni ayrıldım</option></select></div>
+        <div><label>En Büyük Odağın</label><select id="pFoc"><option>Aşk ve İlişkiler</option><option>Kariyer ve Para</option><option>Eğitim ve Sınavlar</option><option>İçsel Huzur</option></select></div>
+      </div>
+      <label>Ruh Halin</label>
+      <select id="pMood" style="margin-bottom:10px"><option>Umutlu ama sabırsız</option><option>Kafası karışık</option><option>Yorgun ve bekleyişte</option><option>Kararlı ve güçlü</option></select>
+      <label>Aklındaki Soru / Niyet</label>
+      <textarea id="pQ" rows="2" placeholder="Örn: Aklımdaki kişi dönecek mi?"></textarea>
+      <div class="hint" id="pHint">3 kart seç (0 / 3)</div>
+      <div class="cards" id="pGrid"></div>
+      <button class="btn" onclick="runPro()">Kişiye Özel Analizi Oluştur</button>
+      <button class="btn2" onclick="init('pro')">Yeni Açılım</button>
+      <div class="res" id="pRes"></div>
+    </div>
+  </section>
+</main>
+<div class="modal-bg" id="mBg">
+  <div class="modal">
+    <button class="x" onclick="closeM()">&times;</button>
+    <h3 style="color:var(--gold2);text-align:center">👑 PRO Aktivasyon</h3>
+    <a class="tg" href="https://t.me/cekakocluk" target="_blank">✈️ Kod Almak İçin Telegram (@cekakocluk)</a>
+    <label>Aktivasyon Kodu</label>
+    <input id="cIn" placeholder="Örn: AURA-7492">
+    <button class="btn" onclick="checkC()">Kilidi Aç</button>
+    <div class="err" id="cErr"></div>
+  </div>
+</div>
+<script>
+const CODES=["AURA-7492","KADER-3815","YILDIZ-9024","AYNA-5631","RUH-1948","GIZEM-8273","TAROT-4169","ENERJI-6502","SIFRE-2837","DENEME-2027"];
+const DECK=[
+ {n:"Büyücü",s:"🪄",f:"İçindeki potansiyel harekete geçmek üzere.",p:"Elindeki güç düşündüğünden büyük. İlk adımı atmak için dışarıdan işaret beklemene gerek yok."},
+ {n:"Kader Çarkı",s:"☸️",f:"Dengeler yakında senin lehine dönecek.",p:"Beklediğin kırılma noktası çok yakın. Ani bir haber ya da fırsat her şeyi değiştirebilir."},
+ {n:"Aşıklar",s:"💞",f:"Kalbin ve mantığın arasında bir seçim kapıda.",p:"Duygusal kararlarda netlik belirleyici olacak. Ne istediğini bildiğinde enerji de uyum sağlayacak."},
+ {n:"Güneş",s:"☀️",f:"Belirsizlik dağılıyor, aydınlanma yakın.",p:"Kafanı kurcalayan konuda netlik ve büyük rahatlama geliyor. Sonuç yüzünü güldürecek."},
+ {n:"Ay",s:"🌙",f:"Sezgilerin güçlü, acele karar verme.",p:"Cevapsız sorular olabilir. Fevri davranmak yerine olayların arkasını gözlemle."},
+ {n:"Yıldız",s:"⭐",f:"Umut ettiğin yenilenme süreci başladı.",p:"Yorulduğun konuda taze bir umut doğuyor. Sabırla beklediğin şey zamanla hayatına girecek."}
+];
+let S={pro:localStorage.getItem("kp")==="1",fD:[],pD:[],fS:[],pS:[]};
+function ui(){
+  document.getElementById("hPro").textContent=S.pro?"✓ PRO AKTİF":"👑 PRO'ya Geç";
+  document.getElementById("hPro").className=S.pro?"sbtn pro":"sbtn";
+  document.getElementById("proLock").style.display=S.pro?"none":"block";
+  document.getElementById("proOk").style.display=S.pro?"block":"none";
+}
+function tab(t){
+  document.getElementById("tFree").classList.toggle("active",t==="free");
+  document.getElementById("tPro").classList.toggle("active",t==="pro");
+  document.getElementById("pFree").classList.toggle("active",t==="free");
+  document.getElementById("pPro").classList.toggle("active",t==="pro");
+}
+function openM(){document.getElementById("cErr").textContent="";document.getElementById("mBg").classList.add("open")}
+function closeM(){document.getElementById("mBg").classList.remove("open")}
+function checkC(){
+  const v=document.getElementById("cIn").value.trim().toUpperCase();
+  if(CODES.includes(v)){S.pro=true;localStorage.setItem("kp","1");ui();closeM();tab("pro")}
+  else document.getElementById("cErr").textContent="Geçersiz kod. Telegram: @cekakocluk";
+}
+function init(m){
+  const g=document.getElementById(m==="free"?"fGrid":"pGrid");
+  const d=[...DECK].sort(()=>Math.random()-.5);
+  if(m==="free"){S.fD=d;S.fS=[];document.getElementById("fHint").textContent="3 kart seç (0 / 3)";document.getElementById("fRes").style.display="none"}
+  else{S.pD=d;S.pS=[];document.getElementById("pHint").textContent="3 kart seç (0 / 3)";document.getElementById("pRes").style.display="none"}
+  g.innerHTML="";
+  d.forEach((c,i)=>{
+    const e=document.createElement("div");e.className="card";
+    e.innerHTML=`<div class="sym">✧</div><div class="nm">TAROT</div>`;
+    e.onclick=()=>pick(m,i,e,c);
+    g.appendChild(e);
+  });
+}
+function pick(m,i,e,c){
+  const a=m==="free"?S.fS:S.pS;
+  if(a.includes(i)||a.length>=3)return;
+  a.push(i);
+  const L=m==="free"?["Geçmiş","Şimdi","Gelecek"]:["Kök","Engel","Sonuç"];
+  e.classList.add("open");
+  e.innerHTML=`<div class="sym">${c.s}</div><div class="nm">${c.n}</div><div class="pos">${L[a.length-1]}</div>`;
+  document.getElementById(m==="free"?"fHint":"pHint").textContent=`3 kart seç (${a.length} / 3)`;
+}
+function runFree(){
+  if(S.fS.length<3)return alert("Önce 3 kart seç.");
+  const n=document.getElementById("fName").value.trim()||"Misafir";
+  const z=document.getElementById("fZod").value;
+  const [c1,c2,c3]=S.fS.map(i=>S.fD[i]);
+  const r=document.getElementById("fRes");
+  r.innerHTML=`<h3>${n} (${z}) - Kısa Özet</h3><p><b>Geçmiş (${c1.n}):</b> ${c1.f}</p><p><b>Şimdi (${c2.n}):</b> ${c2.f}</p><p><b>Gelecek (${c3.n}):</b> ${c3.f}</p><div class="upsell"><p><b>🔒 Detaylı ve birebir analiz için PRO'ya geç!</b></p><button class="btn" onclick="openM()">PRO Kilidini Aç (@cekakocluk)</button></div>`;
+  r.style.display="block";
+}
+function runPro(){
+  if(S.pS.length<3)return alert("Önce 3 kart seç.");
+  const n=document.getElementById("pName").value.trim()||"Danışanım";
+  const z=document.getElementById("pZod").value;
+  const rel=document.getElementById("pRel").value;
+  const foc=document.getElementById("pFoc").value;
+  const mood=document.getElementById("pMood").value;
+  const q=document.getElementById("pQ").value.trim();
+  const [c1,c2,c3]=S.pS.map(i=>S.pD[i]);
+  const r=document.getElementById("pRes");
+  r.innerHTML=`<h3>👑 ${n} (${z}) - PRO Analiz</h3><h4>Enerji Yansıman</h4><p>${mood} hissetmen doğal. ${rel} durumunda olman ve ${foc} odağın seni ${c1.n} enerjisine çekiyor. ${c1.p}</p><h4>Soruna Kartların Cevabı</h4><p>${q?`<i>"${q}"</i> soruna: `:""}<b>${c2.n}</b> — ${c2.p}</p><h4>Önümüzdeki 30–90 Gün</h4><p><b>${c3.n}</b>: ${c3.p} İlk işaretler 30 gün içinde, netleşme 60–90 günde gelecek.</p>`;
+  r.style.display="block";
+}
+ui();init("free");init("pro");
+</script>
+</body>
+</html>
